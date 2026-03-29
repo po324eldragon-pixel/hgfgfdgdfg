@@ -1,0 +1,14 @@
+task.spawn(function()
+    while task.wait(0.1) do
+        local hum = GetHumanoid()
+
+        if hum and IsBeast() then
+            -- si hay bonus, forzamos speed (evita resets externos)
+            if currentBonus > 0 then
+                hum.WalkSpeed = BASE_SPEED + currentBonus
+            else
+                hum.WalkSpeed = BASE_SPEED
+            end
+        end
+    end
+end)
